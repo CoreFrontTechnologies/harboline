@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cream: #FAF7F2;
+  --color-parchment: #F3EFE7;
+  --color-surface: #FFFFFF;
+  --color-stone: #E5DDD0;
+  --color-stone-strong: #D4C9B8;
+  --color-ink: #1A1613;
+  --color-ink-secondary: #574F47;
+  --color-ink-muted: #7C7267;
+  --color-terracotta: #B44B1E;
+  --color-terracotta-hover: #963B14;
+  --color-terracotta-soft: #FBF1EC;
+  --color-espresso: #171310;
+  --color-espresso-card: #211C17;
+  --color-espresso-border: #332B24;
+  --color-amber-label: #D98254;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F2;
+    color: #1A1613;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF7F2;
+    color: #1A1613;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B44B1E;
+    outline-offset: 2px;
+  }
+}
+
+.bg-editorial-grid {
+  background-color: #FAF7F2;
+  background-image:
+    linear-gradient(to right, rgba(26, 22, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 22, 19, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-espresso-grid {
+  background-color: #171310;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
